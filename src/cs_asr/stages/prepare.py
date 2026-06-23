@@ -29,6 +29,7 @@ from pathlib import Path
 import nemo.collections.asr as nemo_asr
 from omegaconf import (DictConfig, OmegaConf)
 
+from cs_asr.compat import patch_torch_load
 from cs_asr.logging import setup_logging
 from cs_asr.tokenizer import build_aggregate_tokenizer_cfg
 
@@ -94,6 +95,7 @@ def main(args: argparse.Namespace) -> None:
         under ``./logs/``, and saves the prepared model to ``args.output_nemo``.
     """
     setup_logging()
+    patch_torch_load()
 
     logger.info("Loading pretrained model: %s", args.pretrained_model)
     asr_model: nemo_asr.models.EncDecRNNTBPEModel = (

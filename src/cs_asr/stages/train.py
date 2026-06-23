@@ -35,6 +35,7 @@ from nemo.collections.common.tokenizers.sentencepiece_tokenizer import SentenceP
 from nemo.utils import exp_manager
 from omegaconf import OmegaConf
 
+from cs_asr.compat import patch_torch_load
 from cs_asr.logging import setup_logging
 
 logger: logging.Logger = logging.getLogger(__name__)
@@ -187,6 +188,7 @@ def main(args: argparse.Namespace) -> None:
         ``args.output_nemo``; requires a GPU.
     """
     setup_logging()
+    patch_torch_load()
     load_dotenv("./.env")
 
     logger.info("Restoring model from: %s", args.input_nemo)
