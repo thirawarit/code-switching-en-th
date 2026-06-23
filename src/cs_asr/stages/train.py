@@ -42,8 +42,8 @@ logger: logging.Logger = logging.getLogger(__name__)
 
 DEFAULT_INPUT_NEMO: str = "model/multi_cs.nemo"
 DEFAULT_OUTPUT_NEMO: str = "model/multi_trained_cs.nemo"
-DEFAULT_TRAIN_MANIFEST: str = "data/cs/train_cs_manifest.json"
-DEFAULT_VAL_MANIFEST: str = "data/cs/test_cs_manifest.json"
+DEFAULT_TRAIN_MANIFEST: str = "data/cs/train/train_manifest.json"
+DEFAULT_VAL_MANIFEST: str = "data/cs/test/test_manifest.json"
 
 
 def _decode_pieces(self: SentencePieceTokenizer, pieces: Sequence[str]) -> str:
