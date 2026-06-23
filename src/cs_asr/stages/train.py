@@ -135,7 +135,7 @@ def get_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--wandb-project", type=str, default="multilang_asr")
     parser.add_argument("--wandb-entity", type=str, default="skyai-personal")
-    parser.add_argument("--wandb-name", type=str, default="dryrun-2026-06-22")
+    parser.add_argument("--wandb-name", type=str, default="finetune")
     parser.add_argument("--wandb-dir", type=Path, default=Path("./wandb/"))
     parser.add_argument(
         "--no-wandb",
