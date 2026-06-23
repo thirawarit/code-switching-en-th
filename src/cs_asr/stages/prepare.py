@@ -43,8 +43,12 @@ DEFAULT_OUTPUT_NEMO: str = "model/multi_cs.nemo"
 def get_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the prepare stage.
 
+    Defines the pretrained-model name, the per-language tokenizer directories,
+    and the output ``.nemo`` path, each with the project defaults declared at
+    module level.
+
     Returns:
-        The configured :class:`argparse.ArgumentParser`.
+        An :class:`argparse.ArgumentParser` populated with the prepare-stage flags.
     """
     parser: argparse.ArgumentParser = argparse.ArgumentParser(
         description="Prepare a multilingual ASR model with an aggregate (per-language) tokenizer.",
@@ -79,8 +83,15 @@ def get_parser() -> argparse.ArgumentParser:
 def main(args: argparse.Namespace) -> None:
     """Run the prepare stage end to end.
 
+    Loads the pretrained RNNT model, swaps its tokenizer for the aggregate
+    (en + th) config, and serialises the result.
+
     Args:
         args: Parsed command-line arguments from :func:`get_parser`.
+
+    Side Effects:
+        Downloads the pretrained checkpoint on first use, writes a session log
+        under ``./logs/``, and saves the prepared model to ``args.output_nemo``.
     """
     setup_logging()
 

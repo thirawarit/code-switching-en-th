@@ -50,7 +50,15 @@ def _decode_pieces(self: SentencePieceTokenizer, pieces: Sequence[str]) -> str:
 
     NeMo's :class:`SentencePieceTokenizer` does not expose ``decode_pieces``, but
     the aggregate tokenizer's decode path relies on it; this shim forwards to the
-    wrapped sentencepiece processor.
+    wrapped sentencepiece processor. It is bound onto the class below so every
+    per-language tokenizer instance gains the method.
+
+    Args:
+        self: The :class:`SentencePieceTokenizer` the method is bound to.
+        pieces: Subword pieces to join back into text.
+
+    Returns:
+        The decoded text for ``pieces``.
     """
     return self.tokenizer.decode_pieces(pieces)
 
@@ -62,8 +70,11 @@ SentencePieceTokenizer.decode_pieces = _decode_pieces  # type: ignore[attr-defin
 def get_parser() -> argparse.ArgumentParser:
     """Build the argument parser for the train stage.
 
+    Defines the model I/O paths, manifest lists, optimization hyperparameters,
+    and WandB options, each with the project defaults declared at module level.
+
     Returns:
-        The configured :class:`argparse.ArgumentParser`.
+        An :class:`argparse.ArgumentParser` populated with the train-stage flags.
     """
     parser: argparse.ArgumentParser = argparse.ArgumentParser(
         description="Fine-tune the prepared multilingual code-switching ASR model.",
@@ -163,8 +174,17 @@ def build_trainer(args: argparse.Namespace) -> ptl.Trainer:
 def main(args: argparse.Namespace) -> None:
     """Run the fine-tuning stage end to end.
 
+    Restores the prepared model, sets up the train/validation data, optimizer,
+    and (optional) WandB logging, fits the model with the Lightning trainer, and
+    serialises the result.
+
     Args:
         args: Parsed command-line arguments from :func:`get_parser`.
+
+    Side Effects:
+        Writes a session log under ``./logs/``, NeMo ``exp_manager`` artifacts
+        under ``experiments/multi/``, and the fine-tuned model to
+        ``args.output_nemo``; requires a GPU.
     """
     setup_logging()
     load_dotenv("./.env")
@@ -254,6 +274,15 @@ def main(args: argparse.Namespace) -> None:
     original_fn: Any = asr_model.tokenizer.tokens_to_text
 
     def debug_tokens_to_text(tokens: List[Any], lang_id: Optional[str] = None) -> str:
+        """Wrap ``tokens_to_text`` to log a sample and default the language id.
+
+        Args:
+            tokens: Token ids to convert back to text.
+            lang_id: Language key for the aggregate tokenizer; defaults to ``"en"``.
+
+        Returns:
+            The decoded text from the wrapped ``tokens_to_text``.
+        """
         logger.debug("tokens sample: %s", tokens[:5])
         lang: str = lang_id or "en"
         return original_fn(tokens, lang)
