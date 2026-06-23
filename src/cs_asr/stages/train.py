@@ -25,7 +25,7 @@ import argparse
 import logging
 import os
 from pathlib import Path
-from typing import (Any, Dict, List, Optional, Sequence)
+from typing import (Any, Dict, Sequence)
 
 import lightning.pytorch as ptl
 import nemo.collections.asr as nemo_asr
@@ -240,7 +240,7 @@ def main(args: argparse.Namespace) -> None:
     }
     asr_model.setup_optimization(optimizer_conf)
 
-    asr_model.wer.log_predictions = False
+    asr_model.wer.log_predictions = True
     # Set to True to also track the evaluation loss.
     asr_model.compute_eval_loss = False
 
@@ -269,25 +269,6 @@ def main(args: argparse.Namespace) -> None:
     )
     structured_config: Any = OmegaConf.structured(config)
     exp_manager.exp_manager(trainer, structured_config)
-
-    # Monkey-patch tokens_to_text to log a sample and default the language id.
-    original_fn: Any = asr_model.tokenizer.tokens_to_text
-
-    def debug_tokens_to_text(tokens: List[Any], lang_id: Optional[str] = None) -> str:
-        """Wrap ``tokens_to_text`` to log a sample and default the language id.
-
-        Args:
-            tokens: Token ids to convert back to text.
-            lang_id: Language key for the aggregate tokenizer; defaults to ``"en"``.
-
-        Returns:
-            The decoded text from the wrapped ``tokens_to_text``.
-        """
-        logger.debug("tokens sample: %s", tokens[:5])
-        lang: str = lang_id or "en"
-        return original_fn(tokens, lang)
-
-    asr_model.tokenizer.tokens_to_text = debug_tokens_to_text
 
     trainer.fit(asr_model)
 
