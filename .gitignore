@@ -1,0 +1,43 @@
+# Claude Code
+.claude/
+CLAUDE.local.md
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Input / output / logs (keep example folders)
+input/
+output/
+logs/
+!example/
+!examples/
+
+# Models / checkpoints (keep anything under example/)
+model/
+*.nemo
+*.ckpt
+!example/**
+
+# Experiment + tracking artifacts
+experiments/
+wandb/
+
+# Data and generated tokenizers
+data/
+tokenizers/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+
+# OS
+.DS_Store
