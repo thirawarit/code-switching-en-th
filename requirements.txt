@@ -1,11 +1,11 @@
 # Core dependencies for the multilingual code-switching ASR training stage.
 #
-# NeMo (nemo_toolkit[asr]) is required at runtime but intentionally NOT pinned
-# here: it is heavy and installed separately on the GPU host.
-#   pip install nemo_toolkit[asr]
-# Installing NeMo also pulls in torch, omegaconf, hydra-core, sentencepiece, and
-# the NeMo tokenizer utilities used by these scripts.
+# NeMo (nemo_toolkit[asr]) is installed from source, pinned to a specific commit
+# for reproducibility. It is heavy; install it on the GPU host. Installing NeMo
+# also pulls in torch, omegaconf, hydra-core, sentencepiece, and the NeMo
+# tokenizer utilities used by these scripts.
 
+git+https://github.com/NVIDIA/NeMo.git@74f9dd34d5334b74fd14240dae53dc438588a308
 soundfile==0.12.1
 lightning==2.4.0
 hydra-core==1.3.2
@@ -16,15 +16,15 @@ einops==0.8.0
 transformers==4.44.2
 sentencepiece==0.2.0
 pandas==2.2.2
-lhotse==1.27.0
+lhotse
 kaldialign==0.9.1
 librosa==0.10.2.post1
 webdataset==0.2.100
-datasets==2.21.0
+datasets
 neptune-client==1.11.1
-wandb==0.17.8
+wandb
 python-dotenv==1.0.1
-numba-cuda==0.15.1
+numba-cuda
 nvidia-cuda-nvcc-cu12
 nvidia-nvjitlink-cu12>=12.8
 

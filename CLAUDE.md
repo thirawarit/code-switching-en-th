@@ -75,8 +75,8 @@ utility, not part of the train flow.
 
 `run.sh` bootstraps `.venv` and `pip install -r requirements.txt` on first run, sets
 `PYTHONPATH=src`, then `exec`s `python -m cs_asr.stages.<stage>`, forwarding all trailing
-args. **NeMo is not in `requirements.txt`** — it is heavy and installed separately on the
-GPU host (`pip install nemo_toolkit[asr]`), which also provides torch/omegaconf/hydra.
+args. **NeMo is pinned in `requirements.txt`** as a `git+...@<commit>` source install — it is
+heavy, so install it on the GPU host; it also provides torch/omegaconf/hydra.
 
 Build the per-language tokenizers (prerequisite for `prepare`):
 
